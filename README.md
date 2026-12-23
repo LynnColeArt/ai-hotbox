@@ -333,8 +333,7 @@ Clone this fork and install the research environment:
 ```bash
 git clone https://github.com/LynnColeArt/ai-hotbox.git
 cd ai-hotbox
-python3 -m venv .venv
-.venv/bin/python -m pip install torch==2.4.1 --index-url https://download.pytorch.org/whl/cu121
+python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements-research.txt
 export HF_HOME="$PWD/../hf-cache"
 
@@ -344,7 +343,7 @@ export HF_HOME="$PWD/../hf-cache"
   --out runs/impossible_states/my-chamber-comparison
 ```
 
-The measured environment uses Python 3.12, PyTorch 2.4.1+cu121, Transformers
+The archived experiments used Python 3.12, PyTorch 2.4.1+cu121, Transformers
 4.57.0, and NumPy 1.26.4. Use the appropriate PyTorch build for another platform.
 The model download is approximately 8 GB. The chamber runner uses the inherited
 `live/jlens_l18_qwen3-4b.pt` tensor and records its hash; it does not require the

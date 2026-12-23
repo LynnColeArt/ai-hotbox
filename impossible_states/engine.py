@@ -92,8 +92,8 @@ class Engine:
                     # text without intervention. Future text is free to diverge.
                     cache = None
                     ids = torch.cat([prefix, torch.tensor([generated], device=self.device)], dim=1)
-                out = self.model(input_ids=ids, past_key_values=cache, use_cache=True, logits_to_keep=1)
-                cache = out.past_key_values
+                out = self.model(input_ids=ids, cache=cache, use_cache=True, logits_to_keep=1)
+                cache = out.cache
                 traces.append(dict(step=step, injected=state["inject"], opposing=state["opposite"],
                                    cache_rebuilt=mode == "rebuild" and step == pulse_tokens, **state["trace"]))
                 if forced_tokens is None:
