@@ -17,16 +17,14 @@ still need independent review before a confirmatory experiment.
 
 ## Environment
 
-The local run uses Python 3.12, CUDA PyTorch 2.4.1+cu121, Transformers 4.57.0,
-and NumPy 1.26.4. On this machine a `.venv` reuses the installed CUDA PyTorch;
-its NumPy override avoids an incompatibility in the global environment without
-changing global packages.
+The archived pilot used Python 3.12, CUDA PyTorch 2.4.1+cu121, Transformers 4.57.0,
+and NumPy 1.26.4. New installations use the updated research pins.
+Record the actual versions when comparing results with the archive.
 
 For a fresh Linux CUDA environment, from the repository root:
 
 ```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install torch==2.4.1 --index-url https://download.pytorch.org/whl/cu121
+python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements-research.txt
 export HF_HOME="$PWD/../hf-cache"
 ```
